@@ -1,0 +1,34 @@
+# MODRIK: files that must never be committed to version control
+.venv/
+__pycache__/
+*.pyc
+.coverage
+htmlcov/
+
+# the database and everything derived from it (student records, password hashes, sessions)
+data/*.db
+data/*.db-*
+data/backups/
+*.sqlite
+*.sqlite3
+
+# secrets and local settings
+.env
+*.pem
+*.key
+
+# original dataset and downloads stay outside the repository
+*.zip
+Students*.csv
+Students*.json
+
+# test artefacts
+tests_browser/__pycache__/
+phase6_frontend/screenshots/
+phase7_integration/screenshots/
+
+# runtime files
+data/logs/
+data/modrik.pid
+deploy/production.env
+

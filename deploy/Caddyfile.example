@@ -1,0 +1,26 @@
+# EXAMPLE ONLY, WRITTEN BUT NOT TESTED: no certificate or domain was available while MODRIK was built.
+# Caddy (https://caddyserver.com) obtains and renews HTTPS certificates automatically for a real domain name.
+# Replace modrik.example.edu with your own name, check the result with your institution, and test it before relying on it.
+#
+# MODRIK must listen only on 127.0.0.1 (the default) and the firewall must block its port from other machines.
+# Start MODRIK with MODRIK_TRUST_PROXY=1 so it knows the browser used HTTPS.
+
+modrik.example.edu {
+	# refuse oversized bodies at the proxy (MODRIK limits declared sizes to 1 MB; this also covers chunked uploads)
+	request_body {
+		max_size 1MB
+	}
+
+	# the interface and the API are one application
+	reverse_proxy 127.0.0.1:8000 {
+		header_up X-Forwarded-Proto {scheme}
+	}
+
+	# do not keep access logs longer than you need: they contain search words
+	log {
+		output file C:/ProgramData/Caddy/modrik-access.log {
+			roll_size 10MB
+			roll_keep 5
+		}
+	}
+}

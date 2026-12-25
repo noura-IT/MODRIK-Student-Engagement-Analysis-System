@@ -1,0 +1,66 @@
+﻿
+=== 1. copy the project to C:\Users\noura\AppData\Local\Temp\modrik_rehearsal_20261116_095034 (no .venv, data, backups, screenshots)
+
+=== 2. python -m venv .venv and pip install -r requirements-dev.txt
+No broken requirements found.
+
+
+=== 3. init-db
+
+=== 4. import-dataset (hash check, 5,000 rows, verification)
+
+=== 5. create the first administrator (temporary password shown once)
+
+=== 6. start the server with deploy\start_modrik.ps1 -Background
+WARNING: no backup found
+MODRIK started in the background (process 20888) on http://127.0.0.1:8785/app/
+Log: C:\Users\noura\AppData\Local\Temp\modrik_rehearsal_20261116_095034\data\logs\modrik.log   Check: .\deploy\healthcheck.ps1 -Port 8785   Stop: .\deploy\stop_modrik.ps1
+
+
+=== 7. use it over HTTP (sign-in, forced password change, statistics, role menu)
+  [PASS] interface page served 
+  [PASS] anonymous request refused 
+  [PASS] API documentation hidden in production 
+  [PASS] login with the temporary password 
+  [PASS] session cookie is HttpOnly and SameSite=Strict (no Secure flag on plain http, as designed)
+  [PASS] blocked until the password is changed 
+  [PASS] password changed 
+  [PASS] old session ended 
+  [PASS] login with the new password 
+  [PASS] university statistics {'Low': 502, 'Medium': 3858, 'High': 640}
+  [PASS] student list 
+  [PASS] How MODRIK works 
+  [PASS] sign out 
+RESULT: ALL PASSED
+
+
+=== 8. daily backup script, then the health check (all checks must pass)
+2026-11-16 09:51:18  OK  C:\Users\noura\AppData\Local\Temp\modrik_rehearsal_20261116_095034\backups_offdisk\modrik-backup-20261116-065116.db  5.5 MB  students=5000  kept=1 removed=0
+
+[PASS] database: schema 0003, integrity ok, 5000 students, 1 users, 5.5 MB
+[PASS] backup: newest is modrik-backup-20261116-065116.db, 0.0 hours old (limit 36)
+[PASS] server: answers on port 8785
+[PASS] disk: 8.5 GB free on drive C: (minimum 1 GB)
+0 check(s) failed.
+
+
+=== 9. stop the server, then a restore drill (damage the database, restore, compare)
+Stopped MODRIK (process 20888 and its children).
+
+
+=== 10. the complete test suite in the clean copy
+Ran 102 tests in 55.419s
+ OK
+
+================ REHEARSAL SUMMARY ================
+PASS  1. copy the project to C:\Users\noura\AppData\Local\Temp\modrik_rehearsal_20261116_095034 (no .venv, data, backups, screenshots)
+PASS  2. python -m venv .venv and pip install -r requirements-dev.txt
+PASS  3. init-db
+PASS  4. import-dataset (hash check, 5,000 rows, verification)
+PASS  5. create the first administrator (temporary password shown once)
+PASS  6. start the server with deploy\start_modrik.ps1 -Background
+PASS  7. use it over HTTP (sign-in, forced password change, statistics, role menu)
+PASS  8. daily backup script, then the health check (all checks must pass)
+PASS  9. stop the server, then a restore drill (damage the database, restore, compare)
+PASS  10. the complete test suite in the clean copy
+0 step(s) failed.

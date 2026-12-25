@@ -1,0 +1,30 @@
+﻿{
+  "file": "D:\\data\\Students Performance Dataset.csv",
+  "sha256": "2AE5CDD58DAF9193B6E649044EB3642A25A69E64C032BB28CF11BB9EA48EB76E",
+  "rows_read": 5000,
+  "students_inserted": 5000,
+  "departments": [
+    "Business",
+    "CS",
+    "Engineering",
+    "Mathematics"
+  ],
+  "seed": {
+    "configuration_created": false,
+    "permission_rows_created": 0
+  },
+  "levels_in_database": {
+    "Low": 502,
+    "Medium": 3858,
+    "High": 640
+  },
+  "levels_recomputed_in_memory": {
+    "Low": 502,
+    "Medium": 3858,
+    "High": 640
+  },
+  "verified_levels_match": true,
+  "recommendations_created": 5596,
+  "configuration_id": 1,
+  "imported_at": "2026-11-16T05:08:09.654589+00:00"
+}
